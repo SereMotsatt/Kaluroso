@@ -8,6 +8,7 @@
 #include "errors.hpp"
 #include "lib/lib_path.hpp"
 #include "lib/lib_string.hpp"
+#include "lib/lib_debug.hpp"
 
 namespace preproc {
     std::vector<std::string> preprocess_file(std::string);
@@ -69,7 +70,11 @@ namespace preproc {
         std::vector<std::string> all_lines;
         std::string current_path = "";
         if(abs_file_path == "") {
-            abs_file_path = lib::get_path(std::filesystem::current_path());
+			#ifdef _WIN32
+            abs_file_path = lib::get_path(std::filesystem::current_path().string());
+			#else
+			abs_file_path = lib::get_path(std::filesystem::current_path());
+			#endif
             current_path = abs_file_path;
         }
         else {
@@ -113,9 +118,17 @@ namespace preproc {
         if(!dirs.empty()) {
             top = dirs.top();
         }
-
-        std::string abs_file_path = lib::get_path(file_path, top);
-        std::string file_contents = lib::read_file(abs_file_path);
+		#ifdef _WIN32
+			std::string abs_file_path;
+			if (file_path[1] != ':')
+				abs_file_path = lib::get_path(file_path, top);
+			else
+				abs_file_path = file_path;
+		#else
+			abs_file_path = lib::get_path(file_path, top);
+		#endif
+		std::string file_contents = lib::read_file(abs_file_path);
+		debug::pocs("abs_file_path", abs_file_path);
 
         return preprocess(file_contents, abs_file_path);
     }

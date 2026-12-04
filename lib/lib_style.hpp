@@ -1,7 +1,27 @@
 #pragma once
 
 #include <unordered_map>
-
+#ifdef _WIN32
+namespace style {
+    std::unordered_map<std::string, std::string> style {
+        { "reset",     ""  },
+        { "bold",      ""  },
+        { "italic",    ""  },
+        { "underline", ""  },
+        { "blink",     ""  },
+        { "bg",        ""  },
+        { "strike",    ""  },
+        { "black",     "" },
+        { "red",       "" },
+        { "green",     "" },
+        { "yellow",    "" },
+        { "blue",      "" },
+        { "magenta",   "" },
+        { "cyan",      "" },
+        { "white",     "" },
+    };
+}
+#else
 namespace style {
     std::unordered_map<std::string, std::string> style {
         { "reset",     "\u001b[0m"  },
@@ -21,3 +41,4 @@ namespace style {
         { "white",     "\u001b[37m" },
     };
 }
+#endif

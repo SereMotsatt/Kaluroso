@@ -73,7 +73,11 @@ namespace lib {
         }
         std::deque<std::string> abs;
         if(current == "") {
-            current = std::filesystem::current_path();
+			#ifdef _WIN32
+            current = std::filesystem::current_path().string();
+			#else
+			current = std::filesystem::current_path();
+			#endif
         }
         std::string token;
         if(given_path[0] != '/' && given_path[0] != '~') {
@@ -101,12 +105,20 @@ namespace lib {
             }
         }
 
+		#ifdef _WIN32
+			int inc = 0;
+		#endif
         std::stringstream path;
         while(!abs.empty()) {
             std::string front = abs.front();
             if(front != "") {
-                path << '/' << abs.front();
+				#ifdef _WIN32
+					if (inc==0) path << abs.front(); else path << '/' << abs.front();
+				#else
+					path << '/' << abs.front();
+				#endif
             }
+			inc++;
             abs.pop_front();
         }
         return path.str();

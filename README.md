@@ -1,18 +1,21 @@
 <center>
     <img alt="Kal Logo" src="https://raw.githubusercontent.com/KILLinefficiency/KalWebsite/refs/heads/master/static/logo.svg">
-    <h1>Kal</h1>
+    <h1>Kaluroso</h1>
 </center>
 
-Kal is an interpreted programming that aims to combine different programming paradigms together to provide best developer experience possible.
+Kaluroso is a for of Kal, an interpreted programming that aims to combine different programming paradigms together to provide best developer experience possible.
 
-Striking features:
+Features of fork:
+* Windows compatible.
+
+Striking features (Kal):
 
 * **Lightweight:** Fast with extremely low memory usage. Kal takes care of garbage collection.
 * **Dynamic:** No boundaries on types. Reassign a variable to a value of a completely different type.
 * **Procedural:** Abstract your code into reusable functions and split them across files.
 * **Batteries Included:** There is no separate standard library. All features are interpreter intrinsic.
 * **Package Management:** Manage third party / reusable packages centrally and share them across projects.
-* **Embeddable:** Embed Kal into existing C++, Python and JavaScript applications seamlessly via official 
+* **Embeddable:** Embed Kal into existing C++, Python and JavaScript applications seamlessly via official
 bindings.
 * **Independent:** Kal is written completely from ground up without utilizing any third party library.
 
@@ -20,10 +23,10 @@ bindings.
 
 ## Installation
 
-Installing Kal is straightforward, clone the repository...
+Installing Kaluroso is straightforward, clone the repository...
 
-```bash
-$ git clone --depth=1 https://www.github.com/KILLinefficiency/Kal
+```
+git clone --depth=1 https://www.github.com/SereMotsatt/Kaluroso
 ```
 
 ...and install.
@@ -33,11 +36,14 @@ $ cd Kal
 $ ./build.sh install
 ```
 
+but, if you are Windows user then excecute kalcompile.bat and open bin folder.
+
 <hr />
 
 ## Usage
 
 Write a Kal program `sort.kal`...
+
 ```
 fn sort -> data {
     var i = 0.
@@ -46,9 +52,9 @@ fn sort -> data {
         var j = i.
 
         loop j < $(len data) {
-            if data[i] > data[j] {
-                var [data[i], data[j]]
-                    = [data[j], data[i]].
+            if data\[i] > data\[j] {
+                var \[data\[i], data\[j]]
+                    = \[data\[j], data\[i]].
             }
             j = j + 1.
         }
@@ -59,8 +65,8 @@ fn sort -> data {
     <- data.
 }
 
-:sort [3, 1, 5, 4, 2] -> data.
-stdout "Sorted:  " data "\n".
+:sort \[3, 1, 5, 4, 2] -> data.
+stdout "Sorted:  " data "\\n".
 ```
 
 ...and run it.
@@ -71,15 +77,26 @@ $ kal sort.kal
 
 <hr />
 
-## The Human Touch
+## New Uses
 
-Every line of the Kal codebase is handcrafted with no AI assistance whatsoever. The codebase aims to stay that way. :)
+```
+var mat = \[]
+vec 9 -> a.
+push mat a.
+push mat a.
+push mat a.
+stdout mat.
+pause
+pause dialog
+pause dialog "Non-default dialog..."
+```
+
+## Human Touch?
+
+I’m still a student; I only use Gemini to ask about things I need to know.
 
 <hr />
 
 ## Related Repositories
 
 * [Kal](https://github.com/KILLinefficiency/Kal) - Core Kal Interpreter.
-* [PyKal](https://github.com/KILLinefficiency/PyKal) - Python Bindings for Embeddable Kal.
-* [JSKal](https://github.com/KILLinefficiency/JSKal) - JavaScript Bindings for Embeddable Kal.
-* [Kal Website](https://github.com/KILLinefficiency/KalWebsite) - Offical Kal Website.

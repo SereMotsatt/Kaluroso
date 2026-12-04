@@ -743,7 +743,38 @@ Value* line_exec(std::vector<Token>& tokens, bool auto_return, bool fn_defer, bo
 
             VarTable::set(cmd.target, "", type, VAR, true, depth, true, globals);
         }
+		
+		/* ### KALUROSO ## 
+		   #### CODES #### */
+		
+		else if(ins == "pause") {
+			if (cmd.values.size() >= 1) {
+				if (cmd.values[0] == "dialog") {
+					if (cmd.values.size() == 2)
+						std::cout << lib::resolve_string(lib::render_escape_chars(cmd.values[1]));
+					else if (cmd.values.size() >= 2)
+						std::cout << lib::resolve_string(lib::render_escape_chars("Many arguments for pause, max 2 args."));
+					else
+						std::cout << lib::resolve_string(lib::render_escape_chars("Waiting for your key pressed..."));
+				}
+			}
+			getchar();
+			//std::cout << lib::resolve_string(lib::render_escape_chars("Waiting for your key pressed..."));
+		}
+		
+        else if(ins == "vec") {
+            EXPECT(1);
+            //Value* fill_value = VarTable::make_range(0.0d, (double)stoi(cmd.values[0]), 1.0d);
+			Value* vec_value = new List();
+			vec_value = make_vec(0, stoi(cmd.values[0]));
 
+            if(cmd.target == "") {
+                return vec_value;
+            }
+			
+			VarTable::set(cmd.target, "", vec_value, VAR, true, depth, true, globals);
+        }
+		
         if(cmd_values_modified) {
             cmd.values = current_cmd_values;
         }

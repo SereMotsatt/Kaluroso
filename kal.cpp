@@ -11,6 +11,7 @@
 #include "preprocessor.hpp"
 #include "lib/lib_path.hpp"
 #include "lib/lib_string.hpp"
+#include "lib/lib_debug.hpp"
 
 int main(int argc, char** argv) {
     Memory& memory = globals.memory;
@@ -92,7 +93,8 @@ int main(int argc, char** argv) {
         VarTable::gc(globals);
         return 0;
     }
-
+	
+	//debug::pocs("file_name", file_name);
     source_lines = preproc::preprocess_file(file_name);
 
     if(arg_parser.flag_exists("-d")) {

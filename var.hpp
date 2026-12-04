@@ -120,6 +120,22 @@ List::List(std::string list, Globals& globals) {
     }
 }
 
+List* make_vec(int begin, int end) {
+    List* list = new List();
+    int size = (end - begin + 1);
+    if(size < 0) {
+        size = -size;
+    }
+    list->items.reserve(size);
+    while(begin < end) {
+        list->items.push_back(new Number("0"));
+        begin++;
+    }
+
+    return list;
+}
+
+
 std::string List::print() {
     int size = items.size();
     int last = size - 1;
@@ -159,6 +175,8 @@ List::~List() {
         v = nullptr;
     }
 }
+
+
 
 Dict::Dict() {}
 

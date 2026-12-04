@@ -9,6 +9,7 @@
 #include "lib/lib_string.hpp"
 
 #define KAL_VERSION "0.1.0"
+#define KAL_FORK "Kaluroso"
 
 namespace shell {
     void prep_for_shell(std::string& shell_cmd) {
@@ -20,7 +21,7 @@ namespace shell {
     void init_shell() {
         int count = 1;
         globals.error_exit = false;
-        std::cout << style::style["bold"] << "Kal v:" << KAL_VERSION << style::style["reset"] << "\n";
+        std::cout << style::style["bold"] << "Kal: " << KAL_VERSION << " Fork: " << KAL_FORK << style::style["reset"] << "\n";
 
         while(true) {
             std::string command;

@@ -123,6 +123,8 @@ namespace p_config {
         { "warn", &group_1 },
         { "break", &group_1 },
         { "continue", &group_1 },
+		//KALUROSO
+		{ "pause", &group_8},
 
         { "var", &group_2 },
         { "const", &group_2 },
@@ -151,6 +153,8 @@ namespace p_config {
         { "exists", &group_3 },
         { "binWrite", &group_3 },
         { "binRead", &group_3 },
+		//KALUROSO
+		{ "vec", &group_3 },
 
         { "if", &group_4 },
         { "else", &group_4 },

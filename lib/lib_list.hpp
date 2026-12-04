@@ -150,4 +150,14 @@ namespace lib {
 
         return flat_list;
     }
+	
+	/*
+    Value* list_fill(std::string list_name, int level, Globals& globals) {
+        BoxedValue list = get_or_make(list_name, globals);
+
+        Value* flat_list = list_flat_by_ptr(list.value, level, globals);
+        list.gc();
+
+        return flat_list;
+    }*/
 }
