@@ -3,7 +3,7 @@
     <h1>Kaluroso</h1>
 </center>
 
-Kaluroso is a for of Kal, an interpreted programming that aims to combine different programming paradigms together to provide best developer experience possible.
+Kaluroso is a fork of Kal, an interpreted programming that aims to combine different programming paradigms together to provide best developer experience possible.
 
 Features of fork:
 * Windows compatible.
