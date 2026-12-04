@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="96mm"
+   height="64mm"
+   viewBox="0 0 96 64"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="kaluroso_logo.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#999999"
+     borderopacity="1"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="1.912462"
+     inkscape:cx="85.75334"
+     inkscape:cy="88.629214"
+     inkscape:window-width="1920"
+     inkscape:window-height="998"
+     inkscape:window-x="-11"
+     inkscape:window-y="37"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid2"
+       units="mm"
+       originx="0"
+       originy="0"
+       spacingx="0.99999998"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="path1"
+       style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#581da2;fill-opacity:1;fill-rule:evenodd;stroke-linecap:square;paint-order:stroke markers fill;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+       d="m 47.836202,7.5841578 c -13.667548,0 -24.83621,11.1681442 -24.83621,24.8356922 0,1.546865 0.142962,3.061795 0.416512,4.532023 -12.852339,4.921331 -21.882262,9.207101 -20.416325,10.632426 1.337134,1.299422 10.592802,-0.571809 22.703007,-3.924825 4.117162,8.053169 12.505105,13.594519 22.133016,13.594519 13.667549,0 24.833626,-11.16659 24.833626,-24.834143 0,-1.39807 -0.11666,-2.769719 -0.341065,-4.106209 12.987423,-4.962187 22.14653,-9.295014 20.67109,-10.729578 C 91.658876,16.279164 82.334441,18.170148 70.152152,21.548679 66.105462,13.29579 57.610403,7.5841578 47.836202,7.5841578 Z m 0,8.1912302 c 6.103041,0 11.404195,3.230136 14.300419,8.085811 -10.012052,2.989394 -21.054742,6.631935 -30.868917,10.17509 -0.05048,-0.531632 -0.07648,-1.070846 -0.07648,-1.616439 0,-9.240262 7.404717,-16.644462 16.644978,-16.644462 z m 16.60157,15.462622 c 0.02697,0.39035 0.04082,0.784248 0.04082,1.18184 0,9.240263 -7.402132,16.642912 -16.642395,16.642912 -5.950503,0 -11.139626,-3.070029 -14.080278,-7.72356 9.940648,-2.965626 20.906298,-6.578725 30.681848,-10.101192 z" />
+  </g>
+</svg>

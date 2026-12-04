@@ -1,5 +1,5 @@
 <center>
-    <img alt="Kal Logo" src="https://raw.githubusercontent.com/KILLinefficiency/KalWebsite/refs/heads/master/static/logo.svg">
+    <img alt="Kal Logo" src="./kaluroso_logo.svg">
     <h1>Kaluroso</h1>
 </center>
 
