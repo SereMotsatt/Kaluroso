@@ -10,6 +10,7 @@
 #include "lib/lib_list.hpp"
 #include "lib/lib_dict.hpp"
 #include "lib/lib_serialize.hpp"
+#include "lib/lib_debug.hpp"
 
 #include <stack>
 #include <utility>
@@ -765,14 +766,15 @@ Value* line_exec(std::vector<Token>& tokens, bool auto_return, bool fn_defer, bo
 		
         else if(ins == "vec") {
             EXPECT(1);
-            //Value* fill_value = VarTable::make_range(0.0d, (double)stoi(cmd.values[0]), 1.0d);
 			Value* vec_value = new List();
-			vec_value = make_vec(0, stoi(cmd.values[0]));
-
+            if (parser::is_var( cmd.values[0]) ) {
+                vec_value = make_vec(0, stoi(VarTable::print(cmd.values[0], globals)));
+            } else {
+                vec_value = make_vec(0, stoi(cmd.values[0]));
+            }
             if(cmd.target == "") {
                 return vec_value;
             }
-			
 			VarTable::set(cmd.target, "", vec_value, VAR, true, depth, true, globals);
         }
 		

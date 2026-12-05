@@ -7,6 +7,7 @@ Kaluroso is a fork of Kal, an interpreted programming that aims to combine diffe
 
 Features of fork:
 * Windows compatible.
+* New native functions.
 
 Striking features ([Kal](https://github.com/KILLinefficiency/Kal)):
 
@@ -29,11 +30,11 @@ Installing Kaluroso is straightforward, clone the repository...
 git clone --depth=1 https://www.github.com/SereMotsatt/Kaluroso
 ```
 
-...and install.
+...and compile. (install not recomended for now).
 
 ```bash
 $ cd Kal
-$ ./build.sh install
+$ ./build.sh compile
 ```
 
 but, if you are Windows user then excecute kalcompile.bat and open bin folder.
@@ -77,18 +78,45 @@ $ kal sort.kal
 
 <hr />
 
-## New Uses
+## New Uses (Test)
 
 ```
-var mat = [].
-vec 9 -> a.
-push mat a.
-push mat a.
-push mat a.
-stdout mat.
-pause
-pause dialog
-pause dialog "Non-default dialog..."
+pause dialog "Test, function matrix using function vec native.".
+
+fn matrix -> a, b {
+	out = [].
+	i = 0.
+	vec a -> temp.
+	loop i < b {
+		push out temp.
+		i = i + 1.
+	}
+	<- out.
+}
+
+:matrix 9 4 -> mat.
+stdout mat "\n".
+pause dialog "Test, using vec non-native, 100000 iterations.".
+
+fn vec_kal -> n {
+	out = [].
+	i = 0.
+	loop i < n {
+		push out 0.
+		i = i + 1.
+	}
+	<- out.
+}
+
+:vec_kal 100000 -> v1.
+stdout v1 "\n".
+
+pause dialog "Test, using vec native, 100000 iterations.".
+
+vec 100000 -> v2.
+stdout v2 "\n".
+
+pause.
 ```
 
 ## Human Touch?
