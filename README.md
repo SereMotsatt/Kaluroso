@@ -3,12 +3,12 @@
     <h1>Kaluroso</h1>
 </center>
 
-Kaluroso is a for of Kal, an interpreted programming that aims to combine different programming paradigms together to provide best developer experience possible.
+Kaluroso is a fork of Kal, an interpreted programming that aims to combine different programming paradigms together to provide best developer experience possible.
 
 Features of fork:
 * Windows compatible.
 
-Striking features (Kal):
+Striking features ([Kal](https://github.com/KILLinefficiency/Kal)):
 
 * **Lightweight:** Fast with extremely low memory usage. Kal takes care of garbage collection.
 * **Dynamic:** No boundaries on types. Reassign a variable to a value of a completely different type.
@@ -52,9 +52,9 @@ fn sort -> data {
         var j = i.
 
         loop j < $(len data) {
-            if data\[i] > data\[j] {
-                var \[data\[i], data\[j]]
-                    = \[data\[j], data\[i]].
+            if data[i] > data[j] {
+                var [data[i], data[j]]
+                    = [data[j], data[i]].
             }
             j = j + 1.
         }
@@ -65,8 +65,8 @@ fn sort -> data {
     <- data.
 }
 
-:sort \[3, 1, 5, 4, 2] -> data.
-stdout "Sorted:  " data "\\n".
+:sort [3, 1, 5, 4, 2] -> data.
+stdout "Sorted:  " data "\n".
 ```
 
 ...and run it.
@@ -80,7 +80,7 @@ $ kal sort.kal
 ## New Uses
 
 ```
-var mat = \[]
+var mat = [].
 vec 9 -> a.
 push mat a.
 push mat a.

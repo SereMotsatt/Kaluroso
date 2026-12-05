@@ -758,7 +758,8 @@ Value* line_exec(std::vector<Token>& tokens, bool auto_return, bool fn_defer, bo
 						std::cout << lib::resolve_string(lib::render_escape_chars("Waiting for your key pressed..."));
 				}
 			}
-			getchar();
+            //std::cin.ignore(10000, '\n');
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 			//std::cout << lib::resolve_string(lib::render_escape_chars("Waiting for your key pressed..."));
 		}
 		

@@ -114,11 +114,11 @@ namespace lib {
             if(front != "") {
 				#ifdef _WIN32
 					if (inc==0) path << abs.front(); else path << '/' << abs.front();
+                    inc++;
 				#else
 					path << '/' << abs.front();
 				#endif
             }
-			inc++;
             abs.pop_front();
         }
         return path.str();

@@ -125,10 +125,10 @@ namespace preproc {
 			else
 				abs_file_path = file_path;
 		#else
-			abs_file_path = lib::get_path(file_path, top);
+			std::string abs_file_path = lib::get_path(file_path, top);
 		#endif
 		std::string file_contents = lib::read_file(abs_file_path);
-		debug::pocs("abs_file_path", abs_file_path);
+		//debug::pocs("abs_file_path", abs_file_path);
 
         return preprocess(file_contents, abs_file_path);
     }
