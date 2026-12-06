@@ -42,6 +42,13 @@ namespace parser {
         return (number >= '0' && number <= '9') || number == '.';
     }
 
+    // KALUROSO FIX.
+    bool is_num_complete(std::string_view v_str, const int index) {
+        if (is_num(v_str[index])) return true;
+        if (v_str.size() > (unsigned int)index + 1) if (v_str[index] == '-' && is_num(v_str[index+1])) return true;
+        return false;
+    }
+
     bool is_string(const std::string& str_token) {
         return str_token[0] == '"' && str_token[str_token.size() - 1] == '"';
     }
@@ -77,7 +84,7 @@ namespace parser {
 
     std::string parse_number(const std::string& text, int& index) {
         int begin = index;
-        while(is_number(text[index]) || (text[index] == '.' && is_number(text[index + 1]))) {
+        while(is_number(text[index]) || ( (text[index] == '.' || text[index] == '-')  && is_number(text[index + 1]))) {
             index++;
         }
         int end = index;
@@ -402,7 +409,7 @@ namespace parser {
         if(allow_spread && match(index, text, "...")) {
             required_token = "..." + parse_value(text, index, false);
         }
-        else if(is_num(text[index])) {
+        else if(is_num_complete(text, index)) {
             required_token = parse_number(text, index);
         }
         else if(text[index] == '$' && text[index + 1] == '(') {
