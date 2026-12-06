@@ -17,13 +17,13 @@ class ArgParser {
                 if(args[index][0] == '-') {
                     int next_item = index + 1;
                     if(next_item == size) break;
-                    char next_char = args[next_item][0];
-                    if(next_char != '>' || next_char != '<') {
-                        prog_args.emplace_back(args[index]);
-                        prog_args.emplace_back(args[next_item]);
-                        index++;
-                        continue;
-                    }
+                    //char next_char = args[next_item][0];
+                    //if(next_char != '>' || next_char != '<') {
+                    //    prog_args.emplace_back(args[index]);
+                    //    prog_args.emplace_back(args[next_item]);
+                    //    index++;
+                    //    continue;
+                    //}
                     flags_map[args[index]] = args[next_item];
                     index++;
                 }
