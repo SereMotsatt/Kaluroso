@@ -78,7 +78,7 @@ $ kal sort.kal
 
 <hr />
 
-## New Uses (Test)
+## Matrix and microbenchmarks.
 
 ```
 pause dialog "Test, function matrix using function vec native.".
@@ -116,8 +116,23 @@ pause dialog "Test, using vec native, 100000 iterations.".
 vec 100000 -> v2.
 stdout v2 "\n".
 
-pause.
+pause dialog.
 ```
+
+<hr />
+
+# Random Int test (randint have a bug of crash for negative number arg and bug with loop)
+```
+nnum = -100
+randint 25 -> rnum1.
+randint 0 60 -> rnum2.
+randint nnum 10 -> rnum3.
+stdout rnum1 "\n" rnum2 "\n" rnum3.
+pause dialog.
+```
+
+<hr />
+
 
 ## Human Touch?
 

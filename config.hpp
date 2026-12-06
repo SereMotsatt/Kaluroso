@@ -155,6 +155,7 @@ namespace p_config {
         { "binRead", &group_3 },
 		//KALUROSO
 		{ "vec", &group_3 },
+        { "randint", &group_3 },
 
         { "if", &group_4 },
         { "else", &group_4 },

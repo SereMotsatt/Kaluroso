@@ -15,6 +15,8 @@
 #include <stack>
 #include <utility>
 #include <tuple>
+#include <ctime>
+#include <random>
 
 #define EXPECT(ARGS) if(cmd_size != ARGS) { errors::expected_arguments(globals, ins, ARGS); }
 
@@ -64,6 +66,7 @@ void spread_values(std::string& operand, std::vector<std::string>& values, uint6
 Value* line_exec(std::vector<Token>& tokens, bool auto_return, bool fn_defer, bool top_return, Globals& globals) {
     int& depth = globals.depth;
     DeferStack& defer_stack = globals.defer_stack;
+
 
     bool warn = true;
     int total_tokens = tokens.size();
@@ -778,6 +781,31 @@ Value* line_exec(std::vector<Token>& tokens, bool auto_return, bool fn_defer, bo
 			VarTable::set(cmd.target, "", vec_value, VAR, true, depth, true, globals);
         }
 		
+        else if(ins == "randint") {
+            std::string CV0;
+            std::string CV1 = cmd.values[0];
+            if (cmd.values.size() > 1) {
+                CV0 = cmd.values[0];
+                CV1 = cmd.values[1];
+            } else if (cmd.values.size() > 2) {
+                errors::expected_arguments(globals, ins, 2);
+            } else {
+                CV0 = "0";
+            }
+            
+            if (parser::is_var( CV0) )
+                CV0 = VarTable::print(CV0, globals);
+            if (parser::is_var( CV1) )
+                CV1 = VarTable::print(CV1, globals);
+            srand(time(0));
+            int iNumberRand = rand() % (stoi(CV1) - stoi(CV0) + 1) + stoi(CV0);
+            Value* rand_value = new Number(std::to_string(iNumberRand));
+            if(cmd.target == "") {
+                return rand_value;
+            }
+            VarTable::set(cmd.target, "", rand_value, VAR, true, depth, true, globals);
+        }
+
         if(cmd_values_modified) {
             cmd.values = current_cmd_values;
         }
